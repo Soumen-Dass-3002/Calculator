@@ -1,0 +1,168 @@
+@import url("digits.css");
+* {box-sizing:border-box}
+body {
+  margin:0; min-height:100svh; display:grid; place-items:center;
+  background:radial-gradient(#6f609c20 .8px,transparent 1px) center/20px 20px,#f1effa;
+  font:16px Arial,sans-serif; color:#262339;
+}
+.wave {position:fixed; inset:0; overflow:hidden; pointer-events:none}
+.wave i {position:absolute; width:90vw; height:44vh; left:-40vw; top:calc(39% + var(--i)*5px);
+  border:1px solid #8464e736; border-radius:50%; transform:rotate(calc(var(--i)*.55deg - 13deg))}
+.wave i::after {content:""; position:absolute; inset:0; border:inherit; border-radius:inherit;
+  transform:translate(103%,-15%) rotate(-7deg)}
+main {width:min(438px,94vw); position:relative; margin:22px 0; container-type:inline-size; animation:enter .6s ease-out}
+form {
+  padding:5.6cqw; border-radius:8cqw; border:1px solid #fff;
+  background:linear-gradient(145deg,#fdfdff,#e5e2f0);
+  box-shadow:inset 0 -3px 5px #b9b6cd,0 2px 0 #c7c2db,0 6px 0 #b1abc6,0 16px 22px #30235020,0 36px 65px #3b246033;
+}
+header,.bar,strong {display:flex; align-items:center; justify-content:space-between}
+header {margin:0 1cqw 4.2cqw}
+strong {font-size:5.6cqw; letter-spacing:-.32cqw}
+b {width:6cqw; height:4.6cqw; transform:skew(-23deg); margin-right:2cqw;
+  background:repeating-linear-gradient(90deg,#6842e8 0 1.5cqw,transparent 1.5cqw 2.25cqw)}
+header span {font:bold 2.28cqw monospace; letter-spacing:.3cqw; color:#77728b}
+.screen {position:relative; padding:4.4cqw 5cqw; height:38cqw; border-radius:4.5cqw;
+  color:white; background:linear-gradient(115deg,#302a49,#1b192c);
+  box-shadow:inset 0 3px 7px #08051a90,0 2px 1px white,0 -2px 1px #aaa5be;
+  display:flex; flex-direction:column; justify-content:flex-end; text-align:right; overflow:hidden}
+.bar {position:absolute; top:4cqw; left:4cqw; right:4cqw}
+.unit {position:relative; background:#14122585; border-radius:2cqw; padding:.6cqw; display:flex;
+  color:#a39fb7; font:bold 2.6cqw monospace; letter-spacing:.15cqw}
+.unit span {padding:1cqw 2cqw; border-radius:1.5cqw; transition:.25s}
+.unit input:not(:checked)+span,.unit input:checked~span:last-child {background:#56457c; color:#e2d6ff}
+button {cursor:pointer; color:inherit; border:0; background:none; padding:0; font:inherit}
+.bar button {font:bold 3cqw Georgia; border:1.5px solid; border-radius:50%; width:4.6cqw; height:4.6cqw; color:#b6afcf}
+.sample,.expression {font:4.3cqw monospace; color:#c3b9e5; white-space:pre}
+output {display:flex; align-items:center; justify-content:space-between; font-size:12cqw; letter-spacing:-.5cqw; height:14cqw; margin-top:1cqw}
+output::before {content:"="; font:7cqw Arial; color:#aa8bff}
+.keys,.pad,.layer {display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(6,clamp(40px,6.7vh,60px)); gap:min(3.1cqw,1.6vh) 2.6cqw}
+.keys {margin-top:5.4cqw; position:relative}
+.pad,.layer {display:contents}
+.key {
+  position:relative; border-radius:3cqw; display:grid; place-items:center;
+  font-size:5.4cqw; font-weight:500; background:linear-gradient(#fff,#f9f8ff);
+  box-shadow:0 3px 0 var(--edge,#c5c2d5),0 5px 6px #26204a22,inset 0 1px 1px #ffffff78;
+  transition:transform .15s,box-shadow .15s,filter .2s; user-select:none;
+}
+.key:not(.num,.operator,.equals) {font-size:4.4cqw; background:#dfddec; --edge:#bdb9d0}
+.key.operator {background:#d6ccff; color:#5734c0; font-size:6.5cqw; --edge:#b3a2eb}
+.key.equals {background:linear-gradient(135deg,#8052f6,#6034db); color:white; --edge:#4723ab; font-size:7cqw}
+.keys .key.clear {color:#ae355a; background:#ffdbe6; --edge:#e7adbf; font-weight:bold}
+input {opacity:0; cursor:pointer; margin:0; z-index:2}
+label > input {position:absolute; inset:0; width:100%; height:100%}
+.key:hover,.keys:has(.erase:hover) .delete {transform:translateY(-2px); filter:brightness(1.035)}
+.key:active,.keys:has(.erase:active) .delete {transform:translateY(3px); box-shadow:inset 0 2px 4px #25104022; transition:.06s}
+label:has(:focus-visible),.keys:has(.erase:focus-visible) .delete {outline:2px solid #916cff}
+:is(.binary,.unary):has(:checked) {background:#6942db; color:white; --edge:#492bb0}
+@keyframes enter {from {opacity:0;transform:translateY(18px)}}
+@keyframes reveal {from {opacity:.3;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){* {animation:none!important; transition:none!important}}
+aside {width:min(350px,90vw); padding:25px; border:none; color:inherit; border-radius:22px; line-height:1.55}
+aside button {float:right;font-size:25px}
+aside h2 {margin:0}
+aside::backdrop {background:#19132e70; backdrop-filter:blur(4px)}
+
+/* Key positions */
+.clear {grid-area:2/4}
+/* Keep the transparent backspace controls in one normal grid cell. */
+.delete,.erase,.remove-dot {grid-area:2 / 5 / 3 / 6}
+.erase {appearance:none; place-self:stretch; min-width:0; min-height:0}
+.equals {grid-area:6/4}
+.binary:has(#op8) {grid-area:3/5}
+.binary:has(#op9) {grid-area:4/5}
+.binary:has(#op10) {grid-area:5/5}
+.binary:has(#op11) {grid-area:6/5}
+.unary:has(#op12) {grid-area:5/1}
+.pi {grid-area:3/1}.e {grid-area:4/1}.sign {grid-area:6/1}
+.n7 {grid-area:3/2}.n8 {grid-area:3/3}.n9 {grid-area:3/4}
+.n4 {grid-area:4/2}.n5 {grid-area:4/3}.n6 {grid-area:4/4}
+.n1 {grid-area:5/2}.n2 {grid-area:5/3}.n3 {grid-area:5/4}
+.n0 {grid-area:6/2}.dot {grid-area:6/3}
+
+/* Switch operands and expose only the next available position. */
+form:not(:has(.binary :checked)) :is(.pad.b,.expression .b),
+form:has(.binary :checked) .pad.a,
+.layer:has([value]:checked) .num,
+.layer:not(:has([value]:checked)) ~ .whole,
+.fraction:not(:has([value]:checked)) ~ .fraction,
+.pad:not(:has(.dot :checked)) .fraction,
+.dot:has(:checked) ~ .whole,
+.layer:not(:has([value]:checked)) .erase,
+.layer:has(~ .layer [value]:checked) .erase,
+.pad:not(:has(:is(.pi,.e) :checked)) .const,
+form:has(#equals:checked) .erase {display:none}
+.pad:has(:is(.pi,.e) :checked) :is(.d0 .num,.dot),
+.pad:has(.layer [value]:checked,.dot :checked) :is(.pi,.e),
+
+form:has(.binary :checked) .unary,
+.pad:has(.fraction [value]:checked) .dot,
+.pad:has(.d3 [value]:checked):not(:has(.dot :checked)) .d3 .num,
+.pad:has(.d6 [value]:checked) .d6 .num {
+  display:grid; opacity:.65; pointer-events:none;
+}
+form:has(#equals:checked) .keys label:not(.equals) {pointer-events:none}
+form:has(#equals:checked) .keys input:not(#equals),
+.pad:has(.layer [value]:checked,.dot :checked) :is(.pi,.e) input,
+.pad:has(:is(.pi,.e) :checked) :is(.num,.dot) input,
+form:has(.binary :checked) .unary input {visibility:hidden}
+.pad:has(.dot :checked) .whole .erase {display:none}
+.pad:not(:has(.dot :checked)) .remove-dot,
+.pad:has(.fraction [value]:checked) .remove-dot,
+form:has(#equals:checked) .remove-dot {display:none}
+.remove-dot {position:relative; z-index:3; cursor:pointer}
+
+/* Evaluation */
+form {--angle:calc(var(--a) * 1deg); --result:var(--a)}
+form:has(.unit :checked) {--angle:calc(var(--a) * 1rad)}
+.prefix::before {content:var(--prefix,"")}
+.op::before {content:var(--op,"")}
+.answer {animation:reveal .25s}
+form:not(:has(.keys :checked)) .expression {visibility:hidden}
+form:not(:has(#equals:checked)) .answer::before {content:var(--as,"") var(--atext)}
+form:has(.binary :checked):not(:has(#equals:checked)) .answer::before {content:var(--bs,"") var(--btext)}
+@property --size {syntax:"<integer>"; inherits:true; initial-value:0}
+@property --negative {syntax:"<integer>"; inherits:true; initial-value:0}
+@property --places {syntax:"<integer>"; inherits:true; initial-value:0}
+output {
+  container-type:inline-size;
+  --rounded:calc(round(abs(var(--result)) * 1000000,1) / 1000000);
+  --size:round(down,var(--rounded),1);
+  --negative:sign(round(var(--result) * 1000000,1));
+  --frac:round((var(--rounded) - var(--size)) * 1000000,1);
+  --places:calc(sign(mod(var(--frac),10)) + sign(mod(var(--frac),100)) + sign(mod(var(--frac),1000)) + sign(mod(var(--frac),10000)) + sign(mod(var(--frac),100000)) + sign(var(--frac)));
+}
+form:has(#equals:checked) .answer {
+  animation:enter .3s; counter-reset:whole var(--size) part round(var(--frac) / pow(10,6 - var(--places)),1);
+}
+form:has(#equals:checked) .answer::before {content:var(--minus,"") counter(whole) var(--decimal,"")}
+@container style(--negative: -1) {.answer {--minus:"−"}}
+@counter-style p1 {system:extends decimal; pad:1 "0"}
+@container style(--places: 1) {.answer {--decimal:"." counter(part,p1)}}
+@counter-style p2 {system:extends decimal; pad:2 "0"}
+@container style(--places: 2) {.answer {--decimal:"." counter(part,p2)}}
+@counter-style p3 {system:extends decimal; pad:3 "0"}
+@container style(--places: 3) {.answer {--decimal:"." counter(part,p3)}}
+@counter-style p4 {system:extends decimal; pad:4 "0"}
+@container style(--places: 4) {.answer {--decimal:"." counter(part,p4)}}
+@counter-style p5 {system:extends decimal; pad:5 "0"}
+@container style(--places: 5) {.answer {--decimal:"." counter(part,p5)}}
+@counter-style p6 {system:extends decimal; pad:6 "0"}
+@container style(--places: 6) {.answer {--decimal:"." counter(part,p6)}}
+@property --large {syntax:"<integer>";inherits:true;initial-value:0}
+output {--large:clamp(0,calc(var(--size) - 999),1)}
+@container style(--large:1) {.answer {font-size:8.2cqw;letter-spacing:-.25cqw}}
+@property --error {syntax:"<integer>";inherits:true;initial-value:0}
+output {--error:clamp(0,calc(var(--size) - 99999999),1)}
+form:has(#op6:checked) output {--error:max(0,sign(-1 * var(--a)))}
+form:has(:is(#op3,#op4):checked) output {--error:calc(1 - max(0,sign(var(--a))))}
+form:has(#op8:checked) output {--error:max(calc(1 - sign(abs(var(--b)))),sign(var(--size) - 99999999))}
+form:has(#op7:checked) output {--error:max(sign(var(--size) - 99999999),min(sign(-1 * var(--a)),sign(mod(var(--b),1))))}
+@container style(--error:1) {form:has(#equals:checked) .answer::before {content:"Error"}}
+
+form:has(#op12:checked) output {--error:calc(1 - sign(abs(var(--a))))}
+form:has(#op2:checked) output {--error:max(sign(var(--size) - 99999999),calc(1 - sign(round(abs(cos(var(--angle))) * 100000000,1))))}
+.trace {display:flex; align-items:center; gap:.55cqw; height:6cqw; margin-right:auto; margin-left:3cqw}
+.trace i {width:.5cqw; height:var(--h); background:#ba9dff; border-radius:2px; animation:pulse 3s ease-in-out var(--delay) infinite alternate}
+@keyframes pulse {from {transform:scaleY(.5);opacity:.55} to {transform:scaleY(1)}}
+@media(max-height:700px) and (min-width:410px) {main {width:380px}}

@@ -1,0 +1,182 @@
+/* Each checked digit fills one position and exposes the next key layer. */
+form:has(#op0:checked) { --result: calc(sin(var(--angle))); --prefix: "sin("; --op: ")"; }
+form:has(#op1:checked) { --result: calc(cos(var(--angle))); --prefix: "cos("; --op: ")"; }
+form:has(#op2:checked) { --result: calc(tan(var(--angle))); --prefix: "tan("; --op: ")"; }
+form:has(#op3:checked) { --result: calc(log(var(--a), 10)); --prefix: "log("; --op: ")"; }
+form:has(#op4:checked) { --result: calc(log(var(--a))); --prefix: "ln("; --op: ")"; }
+form:has(#op5:checked) { --result: calc(var(--a) * var(--a)); --prefix: ""; --op: "²"; }
+form:has(#op6:checked) { --result: calc(sqrt(var(--a))); --prefix: "√("; --op: ")"; }
+form:has(#op7:checked) { --result: calc(pow(var(--a), var(--b))); --prefix: ""; --op: " ^ "; }
+form:has(#op8:checked) { --result: calc(var(--a) / var(--b)); --prefix: ""; --op: " ÷ "; }
+form:has(#op9:checked) { --result: calc(var(--a) * var(--b)); --prefix: ""; --op: " × "; }
+form:has(#op10:checked) { --result: calc(var(--a) - var(--b)); --prefix: ""; --op: " − "; }
+form:has(#op11:checked) { --result: calc(var(--a) + var(--b)); --prefix: ""; --op: " + "; }
+form:has(#op12:checked) { --result: calc(1 / var(--a)); --prefix: "1 / "; --op: ""; }
+form:has(#asign:checked) { --asign: -1; --as: "−"; }
+form:has(#adot:checked) { --adot: "."; }
+form:has(#api:checked) { --avalue: pi; --atext: "π"; }
+form:has(#ae:checked) { --avalue: e; --atext: "e"; }
+form:has([name="a0"][value="0"]:checked) { --a0: 0; --a0t: "0"; }
+form:has([name="a0"][value="1"]:checked) { --a0: 1; --a0t: "1"; }
+form:has([name="a0"][value="2"]:checked) { --a0: 2; --a0t: "2"; }
+form:has([name="a0"][value="3"]:checked) { --a0: 3; --a0t: "3"; }
+form:has([name="a0"][value="4"]:checked) { --a0: 4; --a0t: "4"; }
+form:has([name="a0"][value="5"]:checked) { --a0: 5; --a0t: "5"; }
+form:has([name="a0"][value="6"]:checked) { --a0: 6; --a0t: "6"; }
+form:has([name="a0"][value="7"]:checked) { --a0: 7; --a0t: "7"; }
+form:has([name="a0"][value="8"]:checked) { --a0: 8; --a0t: "8"; }
+form:has([name="a0"][value="9"]:checked) { --a0: 9; --a0t: "9"; }
+form:has([name="a0"][value]:checked) { --awhole: calc(var(--a0, 0) * 1); }
+form:has([name="a1"][value="0"]:checked) { --a1: 0; --a1t: "0"; }
+form:has([name="a1"][value="1"]:checked) { --a1: 1; --a1t: "1"; }
+form:has([name="a1"][value="2"]:checked) { --a1: 2; --a1t: "2"; }
+form:has([name="a1"][value="3"]:checked) { --a1: 3; --a1t: "3"; }
+form:has([name="a1"][value="4"]:checked) { --a1: 4; --a1t: "4"; }
+form:has([name="a1"][value="5"]:checked) { --a1: 5; --a1t: "5"; }
+form:has([name="a1"][value="6"]:checked) { --a1: 6; --a1t: "6"; }
+form:has([name="a1"][value="7"]:checked) { --a1: 7; --a1t: "7"; }
+form:has([name="a1"][value="8"]:checked) { --a1: 8; --a1t: "8"; }
+form:has([name="a1"][value="9"]:checked) { --a1: 9; --a1t: "9"; }
+form:has([name="a1"][value]:checked) { --awhole: calc(var(--a0, 0) * 10 + var(--a1, 0) * 1); }
+form:has([name="a2"][value="0"]:checked) { --a2: 0; --a2t: "0"; }
+form:has([name="a2"][value="1"]:checked) { --a2: 1; --a2t: "1"; }
+form:has([name="a2"][value="2"]:checked) { --a2: 2; --a2t: "2"; }
+form:has([name="a2"][value="3"]:checked) { --a2: 3; --a2t: "3"; }
+form:has([name="a2"][value="4"]:checked) { --a2: 4; --a2t: "4"; }
+form:has([name="a2"][value="5"]:checked) { --a2: 5; --a2t: "5"; }
+form:has([name="a2"][value="6"]:checked) { --a2: 6; --a2t: "6"; }
+form:has([name="a2"][value="7"]:checked) { --a2: 7; --a2t: "7"; }
+form:has([name="a2"][value="8"]:checked) { --a2: 8; --a2t: "8"; }
+form:has([name="a2"][value="9"]:checked) { --a2: 9; --a2t: "9"; }
+form:has([name="a2"][value]:checked) { --awhole: calc(var(--a0, 0) * 100 + var(--a1, 0) * 10 + var(--a2, 0) * 1); }
+form:has([name="a3"][value="0"]:checked) { --a3: 0; --a3t: "0"; }
+form:has([name="a3"][value="1"]:checked) { --a3: 1; --a3t: "1"; }
+form:has([name="a3"][value="2"]:checked) { --a3: 2; --a3t: "2"; }
+form:has([name="a3"][value="3"]:checked) { --a3: 3; --a3t: "3"; }
+form:has([name="a3"][value="4"]:checked) { --a3: 4; --a3t: "4"; }
+form:has([name="a3"][value="5"]:checked) { --a3: 5; --a3t: "5"; }
+form:has([name="a3"][value="6"]:checked) { --a3: 6; --a3t: "6"; }
+form:has([name="a3"][value="7"]:checked) { --a3: 7; --a3t: "7"; }
+form:has([name="a3"][value="8"]:checked) { --a3: 8; --a3t: "8"; }
+form:has([name="a3"][value="9"]:checked) { --a3: 9; --a3t: "9"; }
+form:has([name="a3"][value]:checked) { --awhole: calc(var(--a0, 0) * 1000 + var(--a1, 0) * 100 + var(--a2, 0) * 10 + var(--a3, 0) * 1); }
+form:has([name="a4"][value="0"]:checked) { --a4: 0; --a4t: "0"; }
+form:has([name="a4"][value="1"]:checked) { --a4: 1; --a4t: "1"; }
+form:has([name="a4"][value="2"]:checked) { --a4: 2; --a4t: "2"; }
+form:has([name="a4"][value="3"]:checked) { --a4: 3; --a4t: "3"; }
+form:has([name="a4"][value="4"]:checked) { --a4: 4; --a4t: "4"; }
+form:has([name="a4"][value="5"]:checked) { --a4: 5; --a4t: "5"; }
+form:has([name="a4"][value="6"]:checked) { --a4: 6; --a4t: "6"; }
+form:has([name="a4"][value="7"]:checked) { --a4: 7; --a4t: "7"; }
+form:has([name="a4"][value="8"]:checked) { --a4: 8; --a4t: "8"; }
+form:has([name="a4"][value="9"]:checked) { --a4: 9; --a4t: "9"; }
+form:has([name="a5"][value="0"]:checked) { --a5: 0; --a5t: "0"; }
+form:has([name="a5"][value="1"]:checked) { --a5: 1; --a5t: "1"; }
+form:has([name="a5"][value="2"]:checked) { --a5: 2; --a5t: "2"; }
+form:has([name="a5"][value="3"]:checked) { --a5: 3; --a5t: "3"; }
+form:has([name="a5"][value="4"]:checked) { --a5: 4; --a5t: "4"; }
+form:has([name="a5"][value="5"]:checked) { --a5: 5; --a5t: "5"; }
+form:has([name="a5"][value="6"]:checked) { --a5: 6; --a5t: "6"; }
+form:has([name="a5"][value="7"]:checked) { --a5: 7; --a5t: "7"; }
+form:has([name="a5"][value="8"]:checked) { --a5: 8; --a5t: "8"; }
+form:has([name="a5"][value="9"]:checked) { --a5: 9; --a5t: "9"; }
+form:has([name="a6"][value="0"]:checked) { --a6: 0; --a6t: "0"; }
+form:has([name="a6"][value="1"]:checked) { --a6: 1; --a6t: "1"; }
+form:has([name="a6"][value="2"]:checked) { --a6: 2; --a6t: "2"; }
+form:has([name="a6"][value="3"]:checked) { --a6: 3; --a6t: "3"; }
+form:has([name="a6"][value="4"]:checked) { --a6: 4; --a6t: "4"; }
+form:has([name="a6"][value="5"]:checked) { --a6: 5; --a6t: "5"; }
+form:has([name="a6"][value="6"]:checked) { --a6: 6; --a6t: "6"; }
+form:has([name="a6"][value="7"]:checked) { --a6: 7; --a6t: "7"; }
+form:has([name="a6"][value="8"]:checked) { --a6: 8; --a6t: "8"; }
+form:has([name="a6"][value="9"]:checked) { --a6: 9; --a6t: "9"; }
+form {
+  --avalue: calc(var(--awhole, 0) + var(--a4, 0) / 10 + var(--a5, 0) / 100 + var(--a6, 0) / 1000);
+  --a: calc(var(--asign, 1) * var(--avalue));
+  --atext: var(--a0t, "0") var(--a1t, "") var(--a2t, "") var(--a3t, "") var(--adot, "") var(--a4t, "") var(--a5t, "") var(--a6t, "");
+}
+.expression .a::before { content: var(--as, "") var(--atext); }
+form:has(#bsign:checked) { --bsign: -1; --bs: "−"; }
+form:has(#bdot:checked) { --bdot: "."; }
+form:has(#bpi:checked) { --bvalue: pi; --btext: "π"; }
+form:has(#be:checked) { --bvalue: e; --btext: "e"; }
+form:has([name="b0"][value="0"]:checked) { --b0: 0; --b0t: "0"; }
+form:has([name="b0"][value="1"]:checked) { --b0: 1; --b0t: "1"; }
+form:has([name="b0"][value="2"]:checked) { --b0: 2; --b0t: "2"; }
+form:has([name="b0"][value="3"]:checked) { --b0: 3; --b0t: "3"; }
+form:has([name="b0"][value="4"]:checked) { --b0: 4; --b0t: "4"; }
+form:has([name="b0"][value="5"]:checked) { --b0: 5; --b0t: "5"; }
+form:has([name="b0"][value="6"]:checked) { --b0: 6; --b0t: "6"; }
+form:has([name="b0"][value="7"]:checked) { --b0: 7; --b0t: "7"; }
+form:has([name="b0"][value="8"]:checked) { --b0: 8; --b0t: "8"; }
+form:has([name="b0"][value="9"]:checked) { --b0: 9; --b0t: "9"; }
+form:has([name="b0"][value]:checked) { --bwhole: calc(var(--b0, 0) * 1); }
+form:has([name="b1"][value="0"]:checked) { --b1: 0; --b1t: "0"; }
+form:has([name="b1"][value="1"]:checked) { --b1: 1; --b1t: "1"; }
+form:has([name="b1"][value="2"]:checked) { --b1: 2; --b1t: "2"; }
+form:has([name="b1"][value="3"]:checked) { --b1: 3; --b1t: "3"; }
+form:has([name="b1"][value="4"]:checked) { --b1: 4; --b1t: "4"; }
+form:has([name="b1"][value="5"]:checked) { --b1: 5; --b1t: "5"; }
+form:has([name="b1"][value="6"]:checked) { --b1: 6; --b1t: "6"; }
+form:has([name="b1"][value="7"]:checked) { --b1: 7; --b1t: "7"; }
+form:has([name="b1"][value="8"]:checked) { --b1: 8; --b1t: "8"; }
+form:has([name="b1"][value="9"]:checked) { --b1: 9; --b1t: "9"; }
+form:has([name="b1"][value]:checked) { --bwhole: calc(var(--b0, 0) * 10 + var(--b1, 0) * 1); }
+form:has([name="b2"][value="0"]:checked) { --b2: 0; --b2t: "0"; }
+form:has([name="b2"][value="1"]:checked) { --b2: 1; --b2t: "1"; }
+form:has([name="b2"][value="2"]:checked) { --b2: 2; --b2t: "2"; }
+form:has([name="b2"][value="3"]:checked) { --b2: 3; --b2t: "3"; }
+form:has([name="b2"][value="4"]:checked) { --b2: 4; --b2t: "4"; }
+form:has([name="b2"][value="5"]:checked) { --b2: 5; --b2t: "5"; }
+form:has([name="b2"][value="6"]:checked) { --b2: 6; --b2t: "6"; }
+form:has([name="b2"][value="7"]:checked) { --b2: 7; --b2t: "7"; }
+form:has([name="b2"][value="8"]:checked) { --b2: 8; --b2t: "8"; }
+form:has([name="b2"][value="9"]:checked) { --b2: 9; --b2t: "9"; }
+form:has([name="b2"][value]:checked) { --bwhole: calc(var(--b0, 0) * 100 + var(--b1, 0) * 10 + var(--b2, 0) * 1); }
+form:has([name="b3"][value="0"]:checked) { --b3: 0; --b3t: "0"; }
+form:has([name="b3"][value="1"]:checked) { --b3: 1; --b3t: "1"; }
+form:has([name="b3"][value="2"]:checked) { --b3: 2; --b3t: "2"; }
+form:has([name="b3"][value="3"]:checked) { --b3: 3; --b3t: "3"; }
+form:has([name="b3"][value="4"]:checked) { --b3: 4; --b3t: "4"; }
+form:has([name="b3"][value="5"]:checked) { --b3: 5; --b3t: "5"; }
+form:has([name="b3"][value="6"]:checked) { --b3: 6; --b3t: "6"; }
+form:has([name="b3"][value="7"]:checked) { --b3: 7; --b3t: "7"; }
+form:has([name="b3"][value="8"]:checked) { --b3: 8; --b3t: "8"; }
+form:has([name="b3"][value="9"]:checked) { --b3: 9; --b3t: "9"; }
+form:has([name="b3"][value]:checked) { --bwhole: calc(var(--b0, 0) * 1000 + var(--b1, 0) * 100 + var(--b2, 0) * 10 + var(--b3, 0) * 1); }
+form:has([name="b4"][value="0"]:checked) { --b4: 0; --b4t: "0"; }
+form:has([name="b4"][value="1"]:checked) { --b4: 1; --b4t: "1"; }
+form:has([name="b4"][value="2"]:checked) { --b4: 2; --b4t: "2"; }
+form:has([name="b4"][value="3"]:checked) { --b4: 3; --b4t: "3"; }
+form:has([name="b4"][value="4"]:checked) { --b4: 4; --b4t: "4"; }
+form:has([name="b4"][value="5"]:checked) { --b4: 5; --b4t: "5"; }
+form:has([name="b4"][value="6"]:checked) { --b4: 6; --b4t: "6"; }
+form:has([name="b4"][value="7"]:checked) { --b4: 7; --b4t: "7"; }
+form:has([name="b4"][value="8"]:checked) { --b4: 8; --b4t: "8"; }
+form:has([name="b4"][value="9"]:checked) { --b4: 9; --b4t: "9"; }
+form:has([name="b5"][value="0"]:checked) { --b5: 0; --b5t: "0"; }
+form:has([name="b5"][value="1"]:checked) { --b5: 1; --b5t: "1"; }
+form:has([name="b5"][value="2"]:checked) { --b5: 2; --b5t: "2"; }
+form:has([name="b5"][value="3"]:checked) { --b5: 3; --b5t: "3"; }
+form:has([name="b5"][value="4"]:checked) { --b5: 4; --b5t: "4"; }
+form:has([name="b5"][value="5"]:checked) { --b5: 5; --b5t: "5"; }
+form:has([name="b5"][value="6"]:checked) { --b5: 6; --b5t: "6"; }
+form:has([name="b5"][value="7"]:checked) { --b5: 7; --b5t: "7"; }
+form:has([name="b5"][value="8"]:checked) { --b5: 8; --b5t: "8"; }
+form:has([name="b5"][value="9"]:checked) { --b5: 9; --b5t: "9"; }
+form:has([name="b6"][value="0"]:checked) { --b6: 0; --b6t: "0"; }
+form:has([name="b6"][value="1"]:checked) { --b6: 1; --b6t: "1"; }
+form:has([name="b6"][value="2"]:checked) { --b6: 2; --b6t: "2"; }
+form:has([name="b6"][value="3"]:checked) { --b6: 3; --b6t: "3"; }
+form:has([name="b6"][value="4"]:checked) { --b6: 4; --b6t: "4"; }
+form:has([name="b6"][value="5"]:checked) { --b6: 5; --b6t: "5"; }
+form:has([name="b6"][value="6"]:checked) { --b6: 6; --b6t: "6"; }
+form:has([name="b6"][value="7"]:checked) { --b6: 7; --b6t: "7"; }
+form:has([name="b6"][value="8"]:checked) { --b6: 8; --b6t: "8"; }
+form:has([name="b6"][value="9"]:checked) { --b6: 9; --b6t: "9"; }
+form {
+  --bvalue: calc(var(--bwhole, 0) + var(--b4, 0) / 10 + var(--b5, 0) / 100 + var(--b6, 0) / 1000);
+  --b: calc(var(--bsign, 1) * var(--bvalue));
+  --btext: var(--b0t, "0") var(--b1t, "") var(--b2t, "") var(--b3t, "") var(--bdot, "") var(--b4t, "") var(--b5t, "") var(--b6t, "");
+}
+.expression .b::before { content: var(--bs, "") var(--btext); }

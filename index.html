@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector · Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i></div>
+  <main>
+    <form aria-label="Scientific calculator" autocomplete="off">
+      <header><strong><b></b>Vector</strong><span>SCIENTIFIC CALCULATOR</span></header>
+      <section class="screen">
+        <div class="bar">
+          <label class="unit"><input type="checkbox" aria-label="Radians"><span>DEG</span><span>RAD</span></label>
+          <div class="trace" aria-hidden="true"><i style="--h:15%;--delay:-0.00s"></i><i style="--h:25%;--delay:-0.24s"></i><i style="--h:40%;--delay:-0.48s"></i><i style="--h:70%;--delay:-0.72s"></i><i style="--h:96%;--delay:-0.96s"></i><i style="--h:62%;--delay:-1.20s"></i><i style="--h:37%;--delay:-1.44s"></i><i style="--h:20%;--delay:-1.68s"></i><i style="--h:34%;--delay:-1.92s"></i><i style="--h:58%;--delay:-2.16s"></i><i style="--h:77%;--delay:-2.40s"></i><i style="--h:47%;--delay:-2.64s"></i><i style="--h:25%;--delay:-2.88s"></i><i style="--h:14%;--delay:-3.12s"></i></div>
+          <button type="button" popovertarget="help" aria-label="How to use">i</button>
+        </div>
+        <div class="expression"><span class="prefix"></span><span class="a"></span><span class="op"></span><span class="b"></span></div>
+        <output><span class="answer"></span></output>
+      </section>
+      <div class="keys">
+        <label class="key unary science"><input type="radio" name="op" id="op0"><span>sin</span></label>
+        <label class="key unary science"><input type="radio" name="op" id="op1"><span>cos</span></label>
+        <label class="key unary science"><input type="radio" name="op" id="op2"><span>tan</span></label>
+        <label class="key unary science"><input type="radio" name="op" id="op3"><span>log</span></label>
+        <label class="key unary science"><input type="radio" name="op" id="op4"><span>ln</span></label>
+        <label class="key unary science"><input type="radio" name="op" id="op5"><span>x²</span></label>
+        <label class="key unary science"><input type="radio" name="op" id="op6"><span>√</span></label>
+        <label class="key binary science"><input type="radio" name="op" id="op7"><span>xʸ</span></label>
+        <label class="key binary operator"><input type="radio" name="op" id="op8"><span>÷</span></label>
+        <label class="key binary operator"><input type="radio" name="op" id="op9"><span>×</span></label>
+        <label class="key binary operator"><input type="radio" name="op" id="op10"><span>−</span></label>
+        <label class="key binary operator"><input type="radio" name="op" id="op11"><span>+</span></label>
+        <label class="key unary science"><input type="radio" name="op" id="op12"><span>1/x</span></label>
+        <button type="reset" class="key clear">AC</button>
+        <div class="key delete" aria-label="Delete"><span>⌫</span></div>
+        <label class="key equals"><input type="checkbox" id="equals"><span>=</span></label>
+        <div class="pad a">
+          <label class="remove-dot" for="adot" aria-label="Delete decimal point"></label>
+        <label class="key sign"><input type="checkbox" id="asign"><span>±</span></label>
+        <label class="key dot"><input type="checkbox" id="adot"><span>.</span></label>
+        <label class="key pi"><input type="radio" name="aconst" id="api"><span>π</span></label>
+        <label class="key e"><input type="radio" name="aconst" id="ae"><span>e</span></label>
+          <input type="radio" class="erase const" name="aconst" aria-label="Delete constant">
+          <div class="layer d0 whole">
+            <label class="key num n0"><input type="radio" name="a0" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="a0" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="a0" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="a0" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="a0" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="a0" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="a0" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="a0" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="a0" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="a0" value="9"><span>9</span></label>
+            <input type="radio" name="a0" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d1 whole">
+            <label class="key num n0"><input type="radio" name="a1" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="a1" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="a1" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="a1" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="a1" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="a1" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="a1" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="a1" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="a1" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="a1" value="9"><span>9</span></label>
+            <input type="radio" name="a1" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d2 whole">
+            <label class="key num n0"><input type="radio" name="a2" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="a2" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="a2" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="a2" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="a2" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="a2" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="a2" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="a2" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="a2" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="a2" value="9"><span>9</span></label>
+            <input type="radio" name="a2" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d3 whole">
+            <label class="key num n0"><input type="radio" name="a3" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="a3" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="a3" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="a3" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="a3" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="a3" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="a3" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="a3" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="a3" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="a3" value="9"><span>9</span></label>
+            <input type="radio" name="a3" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d4 fraction">
+            <label class="key num n0"><input type="radio" name="a4" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="a4" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="a4" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="a4" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="a4" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="a4" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="a4" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="a4" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="a4" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="a4" value="9"><span>9</span></label>
+            <input type="radio" name="a4" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d5 fraction">
+            <label class="key num n0"><input type="radio" name="a5" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="a5" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="a5" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="a5" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="a5" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="a5" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="a5" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="a5" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="a5" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="a5" value="9"><span>9</span></label>
+            <input type="radio" name="a5" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d6 fraction">
+            <label class="key num n0"><input type="radio" name="a6" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="a6" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="a6" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="a6" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="a6" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="a6" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="a6" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="a6" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="a6" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="a6" value="9"><span>9</span></label>
+            <input type="radio" name="a6" class="erase" aria-label="Delete digit">
+          </div>
+        </div>
+        <div class="pad b">
+          <label class="remove-dot" for="bdot" aria-label="Delete decimal point"></label>
+        <label class="key sign"><input type="checkbox" id="bsign"><span>±</span></label>
+        <label class="key dot"><input type="checkbox" id="bdot"><span>.</span></label>
+        <label class="key pi"><input type="radio" name="bconst" id="bpi"><span>π</span></label>
+        <label class="key e"><input type="radio" name="bconst" id="be"><span>e</span></label>
+          <input type="radio" class="erase const" name="bconst" aria-label="Delete constant">
+          <div class="layer d0 whole">
+            <label class="key num n0"><input type="radio" name="b0" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="b0" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="b0" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="b0" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="b0" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="b0" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="b0" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="b0" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="b0" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="b0" value="9"><span>9</span></label>
+            <input type="radio" name="b0" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d1 whole">
+            <label class="key num n0"><input type="radio" name="b1" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="b1" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="b1" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="b1" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="b1" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="b1" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="b1" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="b1" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="b1" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="b1" value="9"><span>9</span></label>
+            <input type="radio" name="b1" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d2 whole">
+            <label class="key num n0"><input type="radio" name="b2" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="b2" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="b2" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="b2" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="b2" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="b2" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="b2" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="b2" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="b2" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="b2" value="9"><span>9</span></label>
+            <input type="radio" name="b2" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d3 whole">
+            <label class="key num n0"><input type="radio" name="b3" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="b3" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="b3" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="b3" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="b3" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="b3" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="b3" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="b3" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="b3" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="b3" value="9"><span>9</span></label>
+            <input type="radio" name="b3" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d4 fraction">
+            <label class="key num n0"><input type="radio" name="b4" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="b4" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="b4" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="b4" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="b4" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="b4" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="b4" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="b4" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="b4" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="b4" value="9"><span>9</span></label>
+            <input type="radio" name="b4" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d5 fraction">
+            <label class="key num n0"><input type="radio" name="b5" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="b5" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="b5" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="b5" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="b5" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="b5" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="b5" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="b5" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="b5" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="b5" value="9"><span>9</span></label>
+            <input type="radio" name="b5" class="erase" aria-label="Delete digit">
+          </div>
+          <div class="layer d6 fraction">
+            <label class="key num n0"><input type="radio" name="b6" value="0"><span>0</span></label>
+            <label class="key num n1"><input type="radio" name="b6" value="1"><span>1</span></label>
+            <label class="key num n2"><input type="radio" name="b6" value="2"><span>2</span></label>
+            <label class="key num n3"><input type="radio" name="b6" value="3"><span>3</span></label>
+            <label class="key num n4"><input type="radio" name="b6" value="4"><span>4</span></label>
+            <label class="key num n5"><input type="radio" name="b6" value="5"><span>5</span></label>
+            <label class="key num n6"><input type="radio" name="b6" value="6"><span>6</span></label>
+            <label class="key num n7"><input type="radio" name="b6" value="7"><span>7</span></label>
+            <label class="key num n8"><input type="radio" name="b6" value="8"><span>8</span></label>
+            <label class="key num n9"><input type="radio" name="b6" value="9"><span>9</span></label>
+            <input type="radio" name="b6" class="erase" aria-label="Delete digit">
+          </div>
+        </div>
+      </div>
+    </form>
+    <aside popover id="help">
+      <button popovertarget="help" aria-label="Close">×</button>
+      <h2>Using Vector</h2>
+      <p>Enter a number first, then choose a function. Try 30 → sin → = in DEG mode.</p>
+      <p>For two numbers, try 2 → xʸ → 3 → =. Press AC to start again. Tap DEG or RAD to change angle units.</p>
+      <p>Each number accepts four whole digits and three decimal places. Use π or e in place of a number. Results show up to six decimal places. Values above 99,999,999 in magnitude may exceed the display range.</p>
+    </aside>
+  </main>
+</body>
+</html>
